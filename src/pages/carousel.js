@@ -58,10 +58,6 @@ export default function App() {
   const navigation = useNavigation()
   const [data, setData] = useState([]);
 
-  const handleReset = async () => {
-    await removeItem("onCarousel")
-    navigation.navigate("Home")
-  };
 
   const scrollX = useSharedValue(0);
 
