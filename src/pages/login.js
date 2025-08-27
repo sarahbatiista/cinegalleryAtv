@@ -4,7 +4,6 @@ import {
   View,
   Image,
   ImageBackground,
-  Button,
   TouchableOpacity,
 } from 'react-native';
 import Feather from "@expo/vector-icons/Feather";
@@ -13,6 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 import { styles } from '../styles/styles';
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { useState } from 'react';
+import { setItem } from '../components/AsyncStorage';
 
 export default function App() {
   const [email, setEmail] = useState('');
@@ -26,6 +26,7 @@ export default function App() {
     const senhaConfirmado = "123";
     if (email == emailConfirmado && senha == senhaConfirmado) {
       navigation.navigate("home");
+      setItem('Logado', '1')
     } else {
       setVisible(true);
 
